@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      IMPORTANT:
+      Replace YOUR_BASE_URL below with the public base URL where the folder
+      "publication-web-resources" will live. Examples:
+        - https://username.github.io/mon-site/
+        - https://votre-domaine.com/chemin/
+        - /  (si c'est à la racine du domaine)
+    -->
+    <base href="https://github.com/eofmarketingMB/Tom-Tailor-emailng/">
+    <title>Publication</title>
+    <link href="publication-web-resources/css/main.css" rel="stylesheet" type="text/css" />
+    <script src="publication-web-resources/script/main.js" defer></script>
+    <style>
+      /* Petites améliorations d'accessibilité et de mise en page */
+      html, body { height: 100%; margin: 0; }
+      body { display: grid; place-items: center; background: #f6f7f9; }
+      .wrap { position: relative; width: min(1200px, 100%); height: min(90vh, 100%); }
+      .contentIframeClass { width: 100%; height: 100%; border: 0; background: #fff; }
+      .prev, .next {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        font-size: 32px; line-height: 1; padding: 10px 14px; cursor: pointer;
+        user-select: none; background: rgba(255,255,255,0.8); border-radius: 10px;
+        border: 1px solid rgba(0,0,0,0.08);
+      }
+      .prev { left: 10px; }
+      .next { right: 10px; }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+                 overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    </style>
+  </head>
+  <body onload="showHideArrows()">
+    <div class="wrap">
+      <iframe onload="showHideArrows()" id="contentIFrame" class="contentIframeClass"
+        src="publication-web-resources/html/publication.html" title="Publication">
+      </iframe>
+      <iframe id="dummyIFrame" class="dummyFrameClass" hidden></iframe>
+      <button class="prev" onclick="showPreviousPage()" aria-label="Page précédente" title="Page précédente">&#10094;</button>
+      <button class="next" onclick="showNextPage()" aria-label="Page suivante" title="Page suivante">&#10095;</button>
+    </div>
+    <noscript>Cette page nécessite JavaScript pour fonctionner correctement.</noscript>
+  </body>
+</html>
